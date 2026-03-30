@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Dashboard</title>
+</head>
+<body>
+
+<h1>Flight Data Dashboard ✈️</h1>
+
+<!-- 🎯 Dropdown Form -->
+<form method="get">
+    <label>Select Parameter:</label>
+    <select name="param">
+        {% for label, value in parameters.items %}
+            <option value="{{ value }}" {% if value == selected_param %}selected{% endif %}>
+                {{ label }}
+            </option>
+        {% endfor %}
+    </select>
+    <button type="submit">Update</button>
+</form>
+
+<br><br>
+
+<!-- 📊 Graph -->
+<div>
+    {{ graph|safe }}
+</div>
+
+</body>
+</html>
